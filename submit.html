@@ -27,7 +27,7 @@ button{font:inherit;font-weight:650;margin-top:1.6rem;padding:.7rem 1.4rem;borde
 <p><a href="./">Back to the list</a></p>
 <h1>Submit a project</h1>
 <p>Send a link to a left-led government, union, party, co-op or movement project that uses or builds AI. Each one is reviewed before it is added, and not all will be.</p>
-<form id="f" action="https://formspree.io/f/FORM_ID" method="POST">
+<form id="f" action="https://formspree.io/f/meakpdre" method="POST">
 <input type="hidden" name="_subject" value="Project submission: leftists using AI">
 <label for="u">Link to the project or a story about it</label><input id="u" name="link" type="url" required placeholder="https://">
 <label for="n">Project name</label><input id="n" name="project" required maxlength="150">
@@ -47,7 +47,8 @@ const f=document.getElementById('f'),m=document.getElementById('m'),b=document.g
 f.addEventListener('submit',async e=>{
   e.preventDefault();b.disabled=true;m.textContent='Sending…';
   try{
-    const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+    const d=new FormData(f);for(const [k,v] of [...d])if(!v)d.delete(k);
+    const r=await fetch(f.action,{method:'POST',body:d,headers:{Accept:'application/json'}});
     if(!r.ok)throw 0;
     f.hidden=true;m.textContent='Thanks. Your submission was sent and will be reviewed.';
   }catch{m.textContent='That didn’t send. Please try again in a minute.';b.disabled=false}
