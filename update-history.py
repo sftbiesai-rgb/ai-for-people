@@ -8,13 +8,13 @@ from collections import Counter
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 page = open("index.html", encoding="utf-8").read()
 counts = Counter()
-tag = re.compile(r'data-where="([^"]+)" data-who="([^"]+)" data-focus="([^"]+)"(.*?)class="v ([ypn])"', re.S)
-for where, who, focus, _, check in tag.findall(page):
+tag = re.compile(r'data-where="([^"]+)" data-who="([^"]+)" data-focus="([^"]+)" data-check="([yp])"')
+for where, who, focus, check in tag.findall(page):
     counts["total"] += 1
     for group, codes in (("where", where), ("who", who), ("focus", focus), ("check", check)):
         for code in codes.split():
             counts[f"{group}.{code}"] += 1
-assert counts["total"] == page.count('data-where="'), "an entry is missing a tag or a verification label"
+assert counts["total"] == page.count('data-where="'), "an entry is missing a tag or data-check"
 
 rows = json.load(open("history.json")) if os.path.exists("history.json") else []
 today = datetime.date.today().isoformat()
