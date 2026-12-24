@@ -11,7 +11,10 @@ main{max-width:60rem;margin:auto;padding:clamp(1.5rem,6vw,4.5rem) clamp(1.1rem,5
 h1{font-size:clamp(2.1rem,7vw,3.9rem);line-height:1.04;letter-spacing:-.025em;margin:0 0 1rem;text-wrap:balance;max-width:16ch}
 h2{font-size:1.5rem;line-height:1.2;margin:3.5rem 0 .8rem;padding-top:1rem;border-top:3px solid var(--acc);text-wrap:balance}
 h3{font-size:1.15rem;margin:2.2rem 0 .2rem} .v{display:block;margin-top:.45rem;font-size:.9rem;line-height:1.45;color:var(--mute)} .v b{color:var(--ink);font-weight:650} .key{list-style:none;padding:0} .key li{margin:.3rem 0}
-.g{margin:1.1rem 0} .g h3{margin:0 0 .5rem;font-size:1rem} .g button{font:inherit;font-size:.95rem;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:4px;padding:.35rem .65rem;margin:0 .4rem .45rem 0;cursor:pointer} .g button b{color:var(--acc);margin-right:.35rem;font-variant-numeric:tabular-nums} .g button:hover{border-color:var(--acc)} .g button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)} .g button[aria-pressed=true] b{color:inherit} .g button:disabled{opacity:.45;cursor:default} button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#groups{display:grid;grid-template-columns:1fr 1fr;gap:2rem 3rem;align-items:start;margin-top:1.5rem} #groups h3,#time h3{margin:0 0 .5rem;font-size:1rem} .row{display:grid;grid-template-columns:11.5rem 1fr;gap:.7rem;align-items:center;width:100%;font:inherit;font-size:.93rem;line-height:1.25;text-align:left;color:var(--ink);background:none;border:0;border-radius:4px;padding:.28rem .4rem;margin:0 -.4rem;cursor:pointer} .row:hover{background:color-mix(in srgb,var(--acc) 10%,transparent)} .row[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 18%,transparent);font-weight:650} .row:disabled{color:var(--mute);background:none;cursor:default} .bar{display:flex;align-items:center;gap:.5rem;padding-right:2.6rem} .bar i{display:block;flex:none;height:14px;border-radius:0 4px 4px 0;background:var(--acc);transition:width .2s} .bar b{font-weight:650;font-variant-numeric:tabular-nums} button:focus-visible,select:focus-visible,.dot:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#time{margin-top:2.5rem} #time select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--mute);border-radius:4px;padding:.4rem .6rem;max-width:100%} #plot{position:relative;margin-top:1rem} #plot svg{display:block;width:100%;height:240px;overflow:visible} #plot text{fill:var(--mute);font-size:13px} #tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:4px;padding:.3rem .55rem;font-size:.88rem;white-space:nowrap;transform:translate(-50%,-140%)} #time summary{cursor:pointer;color:var(--acc);margin-top:.8rem} #time table{width:auto;min-width:16rem}
+@media(max-width:44rem){#groups{grid-template-columns:1fr} .row{grid-template-columns:10.5rem 1fr}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 #shown{position:sticky;top:0;z-index:1;max-width:none;margin:2rem 0 0;padding:.7rem 0;background:var(--bg);border-bottom:1px solid var(--line);font-weight:650} #shown button{font:inherit;color:var(--acc);background:none;border:0;padding:0;margin-left:.8rem;text-decoration:underline;cursor:pointer} [hidden]{display:none!important}
 .type{display:block;font-weight:400;font-size:.9rem;color:var(--mute)}
 p,li{max-width:42rem} .lead{font-size:1.25rem;line-height:1.45} .mute,time{color:var(--mute)}
@@ -42,8 +45,13 @@ dl{margin:0} dl div{display:grid;grid-template-columns:13rem 1fr;gap:1.5rem;padd
 </section>
 <!-- Stats count themselves from the data-where, data-who and data-focus tags on each entry. To add an entry, copy one and change its tags; the codes are listed in the script at the end of this file. -->
 <section id="stats" hidden><h2>By the numbers</h2>
-<p>Choose a number to see those projects. Choose more than one to narrow the list. A project can count under several focuses.</p>
+<p>Choose a bar to see those entries. Choose more than one to narrow the list. An entry can count under several focuses.</p>
 <div id="groups"></div>
+<div id="time" hidden><h3>Over time</h3>
+<p><label for="pick">Show</label> <select id="pick"><option value="total">All entries</option></select></p>
+<div id="plot"></div>
+<details><summary>See these numbers as a table</summary><div id="tbl"></div></details>
+</div>
 </section>
 <noscript><p>Turn on JavaScript to see counts by region and focus.</p></noscript>
 <p id="shown" role="status" hidden></p>
@@ -168,17 +176,20 @@ for(const e of items)e.dataset.check=e.querySelector('.v').classList[1];
 const has=(e,g,c)=>e.dataset[g].split(' ').includes(c);
 const ok=(e,skip)=>Object.keys(G).every(g=>g===skip||!on[g]||has(e,g,on[g]));
 const box=document.getElementById('groups'),shown=document.getElementById('shown');
+const count=(g,c)=>items.filter(e=>has(e,g,c)).length;
+const most={};
+for(const g in G){G[g][1].sort((a,b)=>count(g,b[0])-count(g,a[0]));most[g]=count(g,G[g][1][0][0])}
 for(const g in G){
   const d=document.createElement('div');d.className='g';const h=document.createElement('h3');h.textContent=G[g][0];d.append(h);
   for(const [c,label] of G[g][1]){
-    const b=document.createElement('button'),n=document.createElement('b');b.type='button';b.append(n,label);
-    b.onclick=()=>{on[g]=on[g]===c?'':c;draw()};btns.push([b,n,g,c]);d.append(b);
+    const b=document.createElement('button'),t=document.createElement('span'),w=document.createElement('span'),i=document.createElement('i'),n=document.createElement('b');b.type='button';b.className='row';t.textContent=label;w.className='bar';w.append(i,n);b.append(t,w);
+    b.onclick=()=>{on[g]=on[g]===c?'':c;draw()};btns.push([b,n,g,c,i]);d.append(b);
   }
   box.append(d);
 }
 function draw(){
   for(const e of items)e.hidden=!ok(e);
-  for(const [b,n,g,c] of btns){const k=items.filter(e=>ok(e,g)&&has(e,g,c)).length;n.textContent=k;b.setAttribute('aria-pressed',on[g]===c);b.disabled=!k&&on[g]!==c}
+  for(const [b,n,g,c,i] of btns){const k=items.filter(e=>ok(e,g)&&has(e,g,c)).length;n.textContent=k;i.style.width=k/most[g]*100+'%';b.setAttribute('aria-pressed',on[g]===c);b.disabled=!k&&on[g]!==c}
   const any=Object.values(on).some(Boolean),left=items.filter(e=>!e.hidden).length;
   for(const x of document.querySelectorAll('main>section'))if(x.querySelector('[data-where]'))x.hidden=!x.querySelector('[data-where]:not([hidden])');
   for(const t of document.querySelectorAll('table'))t.hidden=!t.querySelector('tr[data-where]:not([hidden])');
@@ -187,4 +198,28 @@ function draw(){
   if(any){const c=document.createElement('button');c.type='button';c.textContent='Show all';c.onclick=()=>{for(const g in on)on[g]='';draw()};shown.append(c)}
 }
 draw();document.getElementById('stats').hidden=false;
+// Over time: history.json holds one row of counts per date. Run update-history.py after changing entries.
+const pick=document.getElementById('pick'),plot=document.getElementById('plot'),tbl=document.getElementById('tbl');
+for(const g in G){const o=document.createElement('optgroup');o.label=G[g][0];for(const [c,label] of G[g][1])o.append(new Option(label,g+'.'+c));pick.append(o)}
+const day=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+let hist=[];
+function line(){
+  const key=pick.value,pts=hist.map(h=>({d:h.date,v:h.counts[key]||0}));plot.textContent='';
+  tbl.innerHTML='<table><thead><tr><th>Date</th><th>Entries</th></tr></thead><tbody>'+pts.map(q=>'<tr><td data-l="Date">'+day(q.d)+'</td><td data-l="Entries">'+q.v+'</td></tr>').join('')+'</tbody></table>';
+  if(pts.length<2){const q=document.createElement('p');q.textContent='Tracking started on '+day(pts[0].d)+', at '+pts[0].v+(pts[0].v===1?' entry':' entries')+'. The line will start with the next update.';plot.append(q);return}
+  const W=plot.clientWidth,H=240,L=34,R=40,T=14,B=30,big=Math.max(1,...pts.map(q=>q.v)),step=[1,2,5,10,20,25,50,100,200,500,1000].find(x=>big/x<=4)||2000,max=Math.ceil(big/step)*step;
+  const t=pts.map(q=>+new Date(q.d)),x=i=>L+(t[i]-t[0])/(t.at(-1)-t[0])*(W-L-R),y=v=>T+(1-v/max)*(H-T-B),N='http://www.w3.org/2000/svg';
+  const add=(p,n,a,txt)=>{const e=document.createElementNS(N,n);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.append(e);return e};
+  const s=add(plot,'svg',{viewBox:'0 0 '+W+' '+H,role:'group','aria-label':pick.selectedOptions[0].text+' over time'});
+  for(let v=0;v<=max;v+=step){add(s,'line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'var(--line)'});add(s,'text',{x:L-8,y:y(v)+4,'text-anchor':'end'},v)}
+  add(s,'text',{x:L,y:H-6},day(pts[0].d));add(s,'text',{x:W-R,y:H-6,'text-anchor':'end'},day(pts.at(-1).d));
+  add(s,'path',{d:'M'+pts.map((q,i)=>x(i)+' '+y(q.v)).join('L'),fill:'none',stroke:'var(--acc)','stroke-width':2,'stroke-linejoin':'round'});
+  const cross=add(s,'line',{y1:T,y2:H-B,stroke:'var(--mute)',visibility:'hidden'}),tip=document.createElement('div');tip.id='tip';tip.hidden=true;plot.append(tip);
+  const show=i=>{cross.setAttribute('x1',x(i));cross.setAttribute('x2',x(i));cross.setAttribute('visibility','visible');tip.hidden=false;tip.textContent=day(pts[i].d)+': '+pts[i].v;tip.style.left=Math.min(W-75,Math.max(75,x(i)))+'px';tip.style.top=y(pts[i].v)+'px'},hide=()=>{tip.hidden=true;cross.setAttribute('visibility','hidden')};
+  pts.forEach((q,i)=>{const c=add(s,'circle',{cx:x(i),cy:y(q.v),r:4.5,fill:'var(--acc)',stroke:'var(--bg)','stroke-width':2,class:'dot',tabindex:0,role:'img','aria-label':day(q.d)+': '+q.v});c.onfocus=()=>show(i);c.onblur=hide});
+  add(s,'text',{x:W-R+8,y:y(pts.at(-1).v)+4,style:'fill:var(--ink);font-weight:650'},pts.at(-1).v);
+  s.onpointermove=e=>{const m=e.clientX-s.getBoundingClientRect().left;let k=0;pts.forEach((q,i)=>{if(Math.abs(x(i)-m)<Math.abs(x(k)-m))k=i});show(k)};s.onpointerleave=hide;
+}
+const start=h=>{hist=h;if(!h.length)return;document.getElementById('time').hidden=false;line();pick.onchange=line;let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;line()}})};
+fetch('history.json').then(q=>q.json()).then(start).catch(()=>{});
 </script></body></html>
