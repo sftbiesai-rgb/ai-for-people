@@ -16,6 +16,7 @@ h3{font-size:1.15rem;margin:2.2rem 0 .2rem} .v{display:block;margin-top:.45rem;f
 @media(max-width:44rem){#groups{grid-template-columns:1fr} .row{grid-template-columns:10.5rem 1fr}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 #shown{position:fixed;left:0;right:0;bottom:0;z-index:2;max-width:none;margin:0;padding:.75rem 1.2rem;background:var(--ink);color:var(--bg);text-align:center;font-weight:650} #shown button{font:inherit;color:inherit;background:none;border:0;padding:0;margin-left:1rem;text-decoration:underline;text-underline-offset:.18em;cursor:pointer} #shown button:focus-visible{outline-color:var(--bg)}
+main>section{position:relative} main>section>h2{padding-right:8rem} .skip{position:absolute;top:1.05rem;right:0;z-index:1;font-size:.95rem} .skip[open]{z-index:3} .skip summary{list-style:none;cursor:pointer;width:fit-content;margin-left:auto;padding:.25rem .75rem;border:1px solid var(--acc);border-radius:4px;color:var(--acc)} .skip summary::-webkit-details-marker{display:none} .skip summary:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)} .skip summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px} .skip ul{list-style:none;margin:.4rem 0 0;padding:.4rem 0;width:max-content;max-width:calc(100vw - 2.2rem);background:var(--bg);border:1px solid var(--mute);border-radius:4px} .skip ul a{display:block;padding:.4rem 1rem;text-decoration:none} .skip ul a:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)} .skip ul a:focus-visible{outline-offset:-3px}
 main{padding-bottom:6rem} .give{display:block;width:fit-content;margin-top:.3rem;font-weight:400;font-size:.9rem} .add{margin:3.5rem 0 0;font-size:1.15rem} #cross{margin-top:2.5rem} #cross select{margin-bottom:.5rem} #cross h3{margin:0 0 .5rem;font-size:1rem} #cross select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--mute);border-radius:4px;padding:.4rem .6rem;margin-right:.8rem;max-width:100%} #cross label{white-space:nowrap} #wide{overflow-x:auto}
 #wide table{display:table;border-collapse:separate;border-spacing:2px;margin:.6rem 0 0;font-size:.9rem;line-height:1.25} #wide thead{display:table-header-group;position:static;clip-path:none;width:auto;height:auto} #wide tbody{display:table-row-group} #wide tr{display:table-row} #wide th,#wide td{display:table-cell;border:0;padding:0} #wide thead th{padding:.3rem;text-align:center;vertical-align:bottom;font-size:.85rem;min-width:4.6rem} #wide tbody th{position:sticky;left:0;z-index:1;background:var(--bg);font-size:.9rem;font-weight:400;white-space:normal;width:10.5rem;min-width:8rem;padding-right:.6rem;vertical-align:middle} #wide td button{display:block;width:100%;min-height:2.1rem;font:inherit;font-variant-numeric:tabular-nums;color:var(--ink);background:transparent;border:0;border-radius:3px;cursor:pointer} #wide td button:hover{outline:2px solid var(--acc);outline-offset:-2px} #wide td button:disabled{color:var(--mute);outline:0;cursor:default} #wide td button[aria-pressed=true]{background:var(--acc)!important;color:var(--bg);font-weight:650}
 [hidden]{display:none!important}
@@ -27,18 +28,18 @@ table{border-collapse:collapse;width:100%;margin-top:1rem} th,td{text-align:left
 thead th{color:var(--mute);font-weight:500;font-size:.9rem} tbody th{white-space:nowrap}
 dl{margin:0} dl div{display:grid;grid-template-columns:13rem 1fr;gap:1.5rem;padding:.9rem 0;border-bottom:1px solid var(--line)} dt{font-weight:650} dd{margin:0;max-width:42rem}
 @media(max-width:44rem){thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}table,tbody,tr,th,td{display:block}tr{border-bottom:1px solid var(--line);padding:.9rem 0}tbody th,td{border:0;padding:0 0 .5rem}tbody th{font-size:1.15rem}td::before{content:attr(data-l);display:block;color:var(--mute);font-size:.85rem}dl div{grid-template-columns:1fr;gap:.2rem}}
-</style></head><body><main>
+</style></head><body id="top"><main>
 <header><h1>What leftists are using AI for around the world</h1>
 <p><time datetime="2026-12-23">As of December 23, 2026</time></p>
 <p class="lead">Leftists are using AI. Farmers’ movements, unions, worker co-ops, socialist parties and left-led governments are building it and putting it to work. This page lists nearly 60 cases of them using, building or planning it since the chatbot boom began in late 2022, plus the fights over who controls it and who gets the time it saves.</p>
 <p><a href="faq.html">FAQ: how this list is made</a></p>
 </header>
-<section><h2>Why we’re building this list</h2>
+<section id="why"><h2>Why we’re building this list</h2>
 <p>It’s important for people to know that AI is already being used for leftist goals. We want to show what’s possible, and to inspire others. It’s OK to use these tools to build the movement or project you have always wanted to.</p>
 <p>AI could mean better work, less work, or even both. It is a tool for getting work done with less labor. That should be good news. The trouble is capitalism, where the owner keeps what the tool saves: some people lose their jobs, everyone else works as much as before or more, and the extra goes to profit.</p>
 <p>So it makes sense to be angry about lost jobs. But rejecting AI outright leaves it to the bosses. The left can use it, build its own, and fight over who owns it and who gets the time back.</p>
 </section>
-<section><h2>How to read this list</h2>
+<section id="read"><h2>How to read this list</h2>
 <ul class="key">
 <li><b>✓ Independently verified</b>: a source outside the group or government confirms it exists or happened.</li>
 <li><b>◐ Partly verified</b>: outside sources confirm only some of it, or the support is thin.</li>
@@ -65,7 +66,7 @@ dl{margin:0} dl div{display:grid;grid-template-columns:13rem 1fr;gap:1.5rem;padd
 <noscript><p>Turn on JavaScript to see counts by region and focus.</p></noscript>
 <p id="shown" role="status" hidden></p>
 <p class="add">Know a project that’s missing? <a href="submit.html">Submit a project</a></p>
-<section><h2>Movements and communities</h2>
+<section id="movements"><h2>Movements and communities</h2>
 <p>Tools built by, or with, people organizing for land, housing, language and rights. Not everyone here would call themselves leftist.</p>
 <dl>
 <div data-where="la" data-who="move" data-focus="farm env"><dt>Iaraa<span class="type">Brazil</span></dt><dd><a href="https://mst.org.br/2026/05/15/movimentos-populares-lancam-1a-ia-voltada-para-agroecologia-e-reforma-agraria-no-brasil/">A farming chatbot</a> from the Landless Workers’ Movement (MST), the World March of Women and the nonprofit Baobab. It answers small farmers’ questions from the movements’ own library. <a href="https://restofworld.org/2026/workers-cooperatives-ai-alternatives/">Two of its three modes run on Anthropic’s Claude</a>, the third on open Chinese models. <span class="v y"><b>✓ Independently verified.</b> <a href="https://www.even3.com.br/anais/sober-irsa2026/1434140-digitizing-the-agrarian-struggle--artificial-intelligence-and-the-massification-of-agroecology-by-brazilian-agra/">A conference paper</a> studied the project through interviews with its developers. No test of its answers was found.</span></dd></div>
@@ -82,7 +83,7 @@ dl{margin:0} dl div{display:grid;grid-template-columns:13rem 1fr;gap:1.5rem;padd
 <div data-where="eu" data-who="move" data-focus="env"><dt>Friends of the Earth<span class="type">United Kingdom</span><a class="give" href="https://friendsoftheearth.uk/donate/donate-today" aria-label="Accepting donations: Friends of the Earth">Accepting donations</a></dt><dd>It ran <a href="https://experiments.friendsoftheearth.uk/projects/grassroots-experiments-ai-putting-communities-driving-seat">a free Community AI Lab</a> where local activists built their own tools, such as an app for sharing surplus food in North London. <span class="v n"><b>○ Not independently verified.</b> The source is the group’s own website.</span></dd></div>
 </dl>
 </section>
-<section><h2>Unions</h2>
+<section id="unions"><h2>Unions</h2>
 <p>Unions are using AI to answer members’ questions, enforce contracts and train organizers.</p>
 <dl>
 <div data-where="eu" data-who="union" data-focus="work"><dt>CFDT<span class="type">France</span></dt><dd>One of France’s biggest union federations runs <a href="https://www.cfdt.fr/assistant-droit-du-travail">a chatbot that answers basic labor-law questions</a>. <span class="v n"><b>○ Not independently verified.</b> The source is the union’s own website.</span></dd></div>
@@ -99,7 +100,7 @@ dl{margin:0} dl div{display:grid;grid-template-columns:13rem 1fr;gap:1.5rem;padd
 <div data-where="na" data-who="union" data-focus="work"><dt>The Workers Lab<span class="type">United States</span><a class="give" href="https://www.theworkerslab.com/donate" aria-label="Accepting donations: The Workers Lab">Accepting donations</a></dt><dd><a href="https://www.theworkerslab.com/updates/doing-our-part-to-fuel-organizing-right-now/index.html">A chatbot for workers’ questions</a>, such as who gets overtime pay. Unions control the answers and can see which problems keep coming up. <span class="v n"><b>○ Not independently verified.</b> The source is the group that built it.</span></dd></div>
 </dl>
 </section>
-<section><h2>Worker and member co-ops</h2>
+<section id="coops"><h2>Worker and member co-ops</h2>
 <p>AI owned by the people who make it or use it.</p>
 <dl>
 <div data-where="na" data-who="coop" data-focus="office"><dt>Hypha<span class="type">Canada</span></dt><dd>This Toronto worker co-op built <a href="https://github.com/hyphacoop/RooLLM">its own office assistant</a>, which can run on the co-op’s own machines. <span class="v p"><b>◐ Partly verified.</b> The code is public, so anyone can check that it exists. Descriptions of its use come from the co-op.</span></dd></div>
@@ -108,7 +109,7 @@ dl{margin:0} dl div{display:grid;grid-template-columns:13rem 1fr;gap:1.5rem;padd
 <div data-where="af" data-who="coop" data-focus="gender ind"><dt>Maasai women’s data co-op<span class="type">Tanzania</span></dt><dd>A Maasai women’s savings group turned three years of records into a data cooperative, and a bank approved <a href="https://platform.coop/blog/enyorata-loviluku/">its first collateral-free loan</a>. <a href="https://restofworld.org/2026/workers-cooperatives-ai-alternatives/">One essay</a> says a local AI trained on the records helped. <span class="v n"><b>○ Not independently verified.</b> The loan account comes from the group’s founder, who does not mention AI.</span></dd></div>
 </dl>
 </section>
-<section><h2>Parties and socialist groups</h2>
+<section id="parties"><h2>Parties and socialist groups</h2>
 <dl>
 <div data-where="int" data-who="party" data-focus="poled"><dt>RedMarx<span class="type">International</span><a class="give" href="https://thetricontinental.org/support-us/" aria-label="Accepting donations: Tricontinental Institute">Accepting donations</a></dt><dd>The Tricontinental Institute built <a href="https://thetricontinental.org/redmarx-teaching-ai-to-read-marx-dialectically/">an AI for studying Marx</a> that finds the original passages and tracks where each claim comes from. <span class="v p"><b>◐ Partly verified.</b> <a href="https://www.anclogan.ie/must-the-machine-be-broken-a-leftwing-case-for-ai/">An outside essay</a> discusses it and the backlash it got online. No outside test was found.</span></dd></div>
 <div data-where="int" data-who="party" data-focus="poled"><dt>Trotskyists (ICFI)<span class="type">International</span><a class="give" href="https://www.wsws.org/en/special/pages/donate.html" aria-label="Accepting donations: World Socialist Web Site">Accepting donations</a></dt><dd>They launched <a href="https://www.wsws.org/en/articles/2026/09/09/citj-s09.pdf">Socialism AI</a> in December 2025, a multilingual tool built on Marxist classics and their own news archive. <span class="v n"><b>○ Not independently verified.</b> Everything here comes from the group’s own documents.</span></dd></div>
@@ -117,7 +118,7 @@ dl{margin:0} dl div{display:grid;grid-template-columns:13rem 1fr;gap:1.5rem;padd
 <div data-where="na" data-who="party" data-focus="poled own"><dt>Communist Party USA<span class="type">United States</span><a class="give" href="https://www.cpusa.org/donate/" aria-label="Accepting donations: Communist Party USA">Accepting donations</a></dt><dd>A <a href="https://cpusa.org/?p=56736">report to its national board</a> suggests small models for meeting summaries, drafts and sorting canvassing notes, but not strategy. It also calls for publicly owned computing and suggests a pause on new data centers as one tool communities could use. The page says authors’ views are not necessarily the party’s. <span class="v n"><b>○ Not independently verified.</b> This is the party’s own publication.</span></dd></div>
 </dl>
 </section>
-<section><h2>Left-led governments</h2>
+<section id="governments"><h2>Left-led governments</h2>
 <p>Some of these are working tools and many are still plans. Their politics differ widely: Burkina Faso and Niger, for example, are under military rule.</p>
 <table><thead><tr><th>Country</th><th>What AI is for</th><th>Status</th></tr></thead><tbody>
 <tr data-where="la" data-who="nat" data-focus="serv"><th scope="row">Cuba </th><td data-l="What AI is for">Citizen-service chatbots, decision support and drafting reports. Data must stay in the country or under sovereign agreements, and agencies must plan for displaced jobs.</td><td data-l="Status"><a href="https://www.periodicocubano.com/cuba-revela-un-plan-para-introducir-la-inteligencia-artificial-en-tramites-y-servicios/?amp=1">Resolution 24/2026</a>: pilots in 2028, scaling in 2029–2030 <span class="v y"><b>✓ Independently verified.</b> A news outlet outside the government read the published resolution. It is still a plan.</span></td></tr>
@@ -150,7 +151,7 @@ dl{margin:0} dl div{display:grid;grid-template-columns:13rem 1fr;gap:1.5rem;padd
 <div data-where="as" data-who="loc" data-focus="serv"><dt>Hanoi and Ho Chi Minh City<span class="type">Vietnam</span></dt><dd>Hanoi runs <a href="https://vietnamnet.vn/en/hanoi-deploys-ai-hotline-for-administrative-and-public-services-2376942.html">an AI hotline</a> for questions about paperwork, and Ho Chi Minh City put <a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2026/01/20/hcm-city-advances-smart-urban-governance-through-ai-digital-citizen-platform">AI kiosks</a> in service centers. Officials say <a href="https://vietnamnet.vn/en/hanoi-hcmc-officials-reveal-hurdles-to-ai-adoption-in-government-2576948.html">scattered data and reluctant staff</a> have slowed them down. <span class="v n"><b>○ Not independently verified.</b> The reports rely on city officials.</span></dd></div>
 </dl>
 </section>
-<section><h2>Turning AI into free time</h2>
+<section id="time-back"><h2>Turning AI into free time</h2>
 <p>No signed union contract was found that trades AI gains for shorter hours. These are the people pushing for it.</p>
 <dl>
 <div data-where="na" data-who="other" data-focus="time work"><dt>32-hour week bill<span class="type">United States</span></dt><dd>Bernie Sanders and Mark Takano reintroduced <a href="https://fortune.com/2026/09/15/bernie-sanders-ai-four-day-workweek-bill/">a bill for a 32-hour week</a> in September 2026, so workers share in what AI produces. Sanders has also called for a pause on AI development. <span class="v y"><b>✓ Independently verified.</b> Fortune reported it. The bill has not passed.</span></dd></div>
@@ -159,7 +160,7 @@ dl{margin:0} dl div{display:grid;grid-template-columns:13rem 1fr;gap:1.5rem;padd
 <div data-where="eu" data-who="union" data-focus="time work"><dt>UIL<span class="type">Italy</span></dt><dd>Its 2026 charter says that when AI raises productivity, <a href="https://tuac.org/news/how-collective-bargaining-is-shaping-the-rules-of-ai-at-work/">workers should get shorter hours at the same pay</a>. <span class="v n"><b>○ Not independently verified.</b> The source was co-written by the union’s leader.</span></dd></div>
 </dl>
 </section>
-<section><h2>Bargaining over AI, and setting limits</h2>
+<section id="limits"><h2>Bargaining over AI, and setting limits</h2>
 <p>Using AI and fighting how bosses use it go together.</p>
 <p>Using AI against AI sounds like a contradiction. Look closer, and it is people using AI against <em>corporate</em> AI.</p>
 <dl>
@@ -181,7 +182,7 @@ dl{margin:0} dl div{display:grid;grid-template-columns:13rem 1fr;gap:1.5rem;padd
 <div data-where="eu" data-who="move" data-focus="env"><dt>Extinction Rebellion<span class="type">United Kingdom</span><a class="give" href="https://extinctionrebellion.uk/donate/" aria-label="Accepting donations: Extinction Rebellion UK">Accepting donations</a></dt><dd>Its <a href="https://rebeltoolkit.extinctionrebellion.uk/books/other-online-tech-tools/page/artificial-intelligence-ai">advice to members</a> asks whether the work can be done without AI, and warns about energy, water and surveillance. Those who still think it will help may use it with care. <span class="v n"><b>○ Not independently verified.</b> This is the group’s own guidance.</span></dd></div>
 </dl>
 </section>
-<section><h2>The argument on the left</h2>
+<section id="argument"><h2>The argument on the left</h2>
 <p>Many leftists oppose AI, and they have reasons: lost jobs, surveillance, energy use and who profits. These groups disagree about what to do.</p>
 <dl>
 <div data-where="na" data-who="party" data-focus="own"><dt>Party for Socialism and Liberation<span class="type">United States</span><a class="give" href="https://www2.pslweb.org/donate" aria-label="Accepting donations: Party for Socialism and Liberation">Accepting donations</a></dt><dd>Its paper <a href="https://liberationnews.org/the-nationwide-fight-against-ai-data-centers-is-a-struggle-for-who-controls-the-future/">opposes the data center boom</a>, but blames who controls AI, not the technology. It says AI under democratic control could lighten work. <span class="v n"><b>○ Not independently verified.</b> This is the party’s position, from its own paper.</span></dd></div>
@@ -196,7 +197,7 @@ dl{margin:0} dl div{display:grid;grid-template-columns:13rem 1fr;gap:1.5rem;padd
 <p>We are in a brief period when a few people can have a big impact. Maybe capitalism will quickly steal this energy, and absorb any movement that truly disrupts it, as it has before. Let’s try anyway.</p>
 <p>Dream big, and get something started. Then <a href="submit.html">tell us about it</a>.</p>
 </section>
-<section><h2>About this page</h2>
+<section id="about"><h2>About this page</h2>
 <p>The opening argument and “Does this all seem small?” are this page’s opinion. The list began with a comment on r/LeftistsForAI and grew through searches in several languages. It is not complete: if you know a project that’s missing, <a href="submit.html">submit it</a>. Each one is reviewed before it is added. Two items marked † were not checked in full: one is a video, the other an article that could not be opened. Researched and written with Claude, an AI model.</p></section>
 </main>
 <script>
@@ -271,4 +272,14 @@ function line(){
 }
 const start=h=>{hist=h;if(!h.length)return;document.getElementById('time').hidden=false;line();pick.onchange=line;let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;line()}})};
 fetch('history.json').then(q=>q.json()).then(start).catch(()=>{});
+
+{const secs=[...document.querySelectorAll('main>section')],menus=[];
+for(const x of secs){
+  const d=document.createElement('details'),b=document.createElement('summary'),u=document.createElement('ul');d.className='skip';b.textContent='Skip to…';d.append(b,u);
+  d.ontoggle=()=>{if(!d.open)return;for(const m of menus)if(m!==d)m.open=false;u.replaceChildren();
+    for(const [id,text] of [['top','Top of page'],...secs.filter(y=>y!==x&&!y.hidden).map(y=>[y.id,y.querySelector('h2').textContent])]){const l=document.createElement('li'),a=document.createElement('a');a.href='#'+id;a.textContent=text;a.onclick=()=>{d.open=false};l.append(a);u.append(l)}};
+  x.querySelector('h2').after(d);menus.push(d);
+}
+addEventListener('click',e=>{for(const m of menus)if(!m.contains(e.target))m.open=false});
+addEventListener('keydown',e=>{if(e.key==='Escape')for(const m of menus)if(m.open){m.open=false;m.firstChild.focus()}});}
 </script></body></html>
